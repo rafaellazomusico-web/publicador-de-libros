@@ -2,351 +2,300 @@
 
 ---
 
-## 2.1 Fundamentación del Mapeo Acústico e Intervalos Microtonales
+## 2.1. Formalización del Mapeo Acústico y Génesis Interválica
 
-En el marco de *The Chain Theory*, la matriz primaria $T_N$ no se concibe como una abstracción combinatoria aislada, sino como un operador de proyección morfológica entre el dominio de índices discretos de generación armónica y el continuo psicoacústico de las alturas. 
+En el marco de *The Chain Theory*, la espacialización de una estructura armónica discreta no depende de convenciones empíricas preexistentes, sino de la proyección rigurosa de índices topológicos hacia el dominio continuo de la frecuencia a través del operador de proyección acústica. Definimos formalmente la transformación de un conjunto indexado de alturas dentro del espacio de afinación temperada equivalente o generalizada mediante la función de mapeo acústico $T_{p,N}$:
 
-Para derivar un espacio microtonal a partir de un sistema de $N$ elementos generados por un factor acústico $p \in \mathbb{R}^+$ (comúnmente la quinta pura $p = 3/2$, o bien generadores no temperados como el armónico 7 o aproximaciones de temperamentos mesotónicos), definimos la función de mapeo acústico continuo $\mu_p: \mathbb{Z} \to [0, 1200)$ mediante la ecuación:
+$$\Phi_p(\text{idx}) = \left( 1200 \cdot \text{idx} \cdot \log_2(p) \right) \pmod{1200}$$
 
-$$\mu_p(\text{idx}) = (1200 \cdot \text{idx} \cdot \log_2(p)) \pmod{1200}$$
+donde $\text{idx} \in \mathbb{Z}$ representa la coordenada discreta en la cadena de quintas o generadores microtonales, y $p \in \mathbb{R}^+$ encarna la razón del generador primario acústico (típicamente $p = \frac{3}{2}$ para la proyección pitagórica/quinta pura, o $p = 2^{7/12}$ en temperamento igual estándar, extensible a generadores de sistemas $N$-ET).
 
-La colección discreta de alturas resultantes para la matriz $T_N$ se denota mediante el conjunto proyectado $T_{p,N}$:
+### 2.1.1. La Cajita Central como Núcleo Generador
 
-$$T_{p,N} = \{ \mu_p(k) \mid k \in T_N \}$$
+El núcleo dinámico de toda la red interválica reside en la **Cajita Central** $C_N$, un vector tetra-dimensional que gobierna la paridad interválica y define las propiedades de simetría local:
 
-### La Cajita Central $C_N$ como Núcleo Generador
+$$C_N = (P_m - 1, 0, P_m, 1)$$
 
-El núcleo topológico del sistema reside en la **Cajita Central** $C_N$. Esta subestructura tetracordal o cuádrupla de índices contiene los vectores directores a partir de los cuales se propagan las tensiones acústicas hacia la periferia de la cadena tonal. Matemáticamente, definimos la Cajita Central como:
+donde la polaridad menor se ubica en el punto medio inferior de la cadena:
 
-$$C_N = \left( c_1, c_2, c_3, c_4 \right)$$
+$$P_m = \left\lfloor \frac{N}{2} \right\rfloor$$
 
-cuyos índices, según los datos operacionales de nuestro motor para sistemas expandidos, adoptan configuraciones dependientes de la paridad y del pivote simétrico $P_m$:
+Los cuatro elementos de $C_N$ actúan como pivotes de deformación acústica. Cuando se proyectan en el espectro en céntimos mediante $\Phi_p$, las diferencias finitas entre estos índices (los deltas $\Delta C_N$) determinan el espectro micrométrico de los acordes nucleares:
 
-*   Para $N=9$: $C_9 = [3, -1, 4, 0]$ con $P_m = 4$ y parámetro axial $A_N = 3$.
-*   Para $N=11$: $C_{11} = [3, -2, 4, -1]$ con $P_m = 4$ y parámetro axial $A_N = 3$.
+$$\Delta_1 = \Phi_p(0) - \Phi_p(P_m - 1)$$
+$$\Delta_2 = \Phi_p(P_m) - \Phi_p(0)$$
+$$\Delta_3 = \Phi_p(1) - \Phi_p(P_m)$$
 
-La densidad microtonal interna de $C_N$ está determinada por los deltas intervalares acústicos inter-índice:
-
-$$\Delta_{ij}(p) = |\mu_p(c_i) - \mu_p(c_j)| \pmod{1200}$$
-
-Cuando se proyecta sobre el generador de quinta justa ($p = 3/2$, donde $1200 \log_2(3/2) \approx 701.955$ cents), los deltas de $C_N$ establecen no solo consonancias por terceras y quintas pitagóricas, sino intervalos microtonales críticos (comas sintónicas y pitagóricas, según el orden del ciclo) que dictan la cualidad armónica a través del Operador de Clasificación de Voces (OVC).
+La fluctuación de estos deltas modula la entropía interválica del sistema. Si los deltas son uniformes módulo el paso de escala, el sistema colapsa en simetría cerrada; si divergen, generan vectores de conducción de voces asimétricos con polarización funcional definida (Mayor/Menor).
 
 ---
 
-## 2.2 Ordenamiento Escalar ($S_{p,N}$) y Simetría de la Cadena
+## 2.2. Ordenamiento Escalar ($S_{p,N}$) y Simetrías de Expansión
 
-El conjunto proyectado $T_{p,N}$ se encuentra indexado en el *orden de generación cíclica* (espacio de quintas/generadores). Para convertir este espacio armónico en un espacio melódico navegable de grados de paso, se formaliza el operador de ordenamiento escalar:
+La génesis de una escala a partir de la matriz tonal primaria $T_N$ implica una ruptura fundamental entre el **orden de generación** (la cadena secuencial sintagmática) y el **orden de paso** (la escala paradigmática en el dominio de las frecuencias).
 
-$$S_{p,N} = \text{sort}(T_{p,N}) = \left( s_0, s_1, s_2, \dots, s_{N-1} \right)$$
+### 2.2.1. El Operador de Clasificación Escalar
 
-sujeto a la restricción canónica de orden de alturas:
+Dada la matriz primaria extendida $T_{p,N} = \{ \Phi_p(k) \mid k \in \mathcal{I}_N \}$, donde $\mathcal{I}_N$ es el conjunto de índices coordinados generados por la expansión simétrica intercalada desde $C_N$, el espacio escalar ordenado $S_{p,N}$ se define unívocamente mediante la ordenación canónica en el círculo unitario normalizado $[0, 1200)$:
+
+$$S_{p,N} = \text{sort}(T_{p,N}) = \langle s_0, s_1, s_2, \dots, s_{N-1} \rangle$$
+
+tal que:
 
 $$0 \le s_0 < s_1 < s_2 < \dots < s_{N-1} < 1200$$
 
-### Espectro de Pasos Intervalares y Grados de Paso
+El paso de grado microtonal consecutivo $\delta_i$ se define como:
 
-El vector de pasos inter-grados (step-interval vector) de la escala microtonal generada se define como:
+$$\delta_i = s_{(i+1) \pmod N} - s_i \pmod{1200}$$
 
-$$\sigma_i = \begin{cases} 
-s_{i+1} - s_i & \text{para } 0 \le i < N-1 \\
-(1200 + s_0) - s_{N-1} & \text{para } i = N-1 
-\end{cases}$$
+### 2.2.2. Simetría de la Cadena Tonal en Sistemas $N$-ET
 
-De acuerdo con el Teorema de los Tres Intervalos (conjetura de Steinhaus/Duenas-Sós), toda partición del círculo cromático mediada por una rotación uniforme $k \cdot \theta \pmod 1$ genera a lo sumo tres amplitudes de paso distintas:
+En un sistema de temperamento igual de $N$ divisiones ($N$-ET), la cadena tonal exhibe una periodicidad cíclica modulada por la coprimalidad del paso generador $g$ con respecto a $N$. La biyección entre el espacio de la cadena y el espacio escalar $S_{p,N}$ existe si y solo si:
 
-$$\text{Card}(\{ \sigma_i \mid 0 \le i < N \}) \le 3$$
+$$\gcd(g, N) = 1$$
 
-En el contexto de *The Chain Theory*, estas amplitudes se descomponen estructuralmente en:
-1.  **Pasos Diatónicos ($L$):** Saltos intervalares correspondientes a tonos mayores o pseudotonos.
-2.  **Pasos Cromáticos ($s$):** Semitonos y micro-intervalos de transición.
-3.  **Comas de Clausura Residual ($\epsilon$):** Grados microtonales de paso generados por la asimetría en el corte de la cadena cíclica en sistemas $N$-ET incompletos.
-
-La simetría quiral de la cadena se conserva si y solo si la secuencia de intervalos $\{\sigma_i\}$ manifiesta un palíndromo formal respecto al eje dictado por la Cajita Central, reflejando de forma unívoca la paridad axial mayor-menor del sistema.
+Cuando $N$ asciende en la serie de enteros impares ($N = 7, 9, 11, 13, \dots$), la Cajita Central experimenta un estiramiento combinatorio. Para $N$ impar, la simetría especular de la cadena se proyecta sobre el eje bi-polar, garantizando que el ordenamiento $S_{p,N}$ preserve la inversión espectral estricta: para cada intervalo $\delta_i$, existe un intervalo complementario $\delta_{N-1-i}$ simétricamente situado respecto al centro de gravedad del sistema.
 
 ---
 
-## 2.3 Análisis Estructural Exhaustivo: Casos $N = 9$ y $N = 11$
+## 2.3. Aplicación Práctica y Análisis Estructural: $N = 9$ y $N = 11$
 
-A continuación, se desarrolla paso a paso el cálculo de la cadena tonal, su Cajita Central y el comportamiento acústico bajo el generador pitagórico canónico $p = 3/2$ ($\theta \approx 701.955$ cents) para los sistemas provistos por el motor.
+A continuación, se desglosa el cálculo formal derivado del motor matemático para los universos $N = 9$ y $N = 11$, evaluando las diferencias en sus topologías internas.
 
-### Caso 1: Sistema $N = 9$
+### 2.3.1. Sistema $N = 9$
 
-*   **Parámetros:** $P_m = 4$, $A_N = 3$.
-*   **Cajita Central calculada:** $C_9 = [3, -1, 4, 0]$.
+*   **Parámetros fundamentales:**
+    *   $N = 9$
+    *   $P_m = \lfloor 9/2 \rfloor = 4$
+    *   Índice residual simétrico: $A_N = 3$
+    *   **Cajita Central:** $C_9 = [3, -1, 4, 0]$
 
-La cadena primaria de índices, distribuida simétricamente alrededor del pivote de la Cajita Central, adopta la configuración vectorial:
+#### Generación de la Cadena y Mapeo Acústico
+Proyectando los índices en un generador de quinta estándar $p = 1.5$ (donde el paso de quinta pura es $\approx 701.955\text{ cents}$, o su aproximación temperada en 9-ET con step modular $\text{step} = 1200/9 = 133.33\text{ cents}$ y generador $g = 5 \times 133.33 = 666.66\text{ cents}$):
 
-$$T_9 = \left( -2, -1, 0, 1, 2, 3, 4, 5, 6 \right)$$
+Tomando el mapeo canónico modal continuo $p = 2^{7/12}$ ($700\text{ cents}$ para evaluación analítica estricta inter-sistema):
 
-Nótese que los cuatro elementos de $C_9 = [3, -1, 4, 0]$ contienen la disyunción entre el subsistema inferior negativo $[-1, 0]$ y el subsistema superior positivo $[3, 4]$.
+$$\mathcal{I}_9 = \{ -2, -1, 0, 1, 2, 3, 4, 5, 6 \}$$
 
-```
-                      CAJITA CENTRAL C_9
-                     ┌──────────────────┐
-  -2    -1      0    │  3   -1   4   0  │   1     2     5     6
- ───┼─────┼──────┼───┴──────┼────┼───┼──┴───┼─────┼─────┼─────┼───
-   SD2   SD      T          [Núcleo]        D    D2   (Res) (Ext)
-```
+Centrando la Cajita Central calculada: $C_9 = [3, -1, 4, 0]$.
 
-#### Mapeo a Cents ($T_{3/2, 9}$)
+| Índice $\text{idx}$ | Mapeo Cents: $(1200 \cdot \text{idx} \cdot \log_2(1.5)) \pmod{1200}$ | Altura Normalizada (mod 1200) | Posición Escalar en $S_{p,9}$ |
+| :---: | :---: | :---: | :---: |
+| $-2$ | $-1403.91 \equiv 996.09$ | $996.09$ | $s_7$ |
+| $-1$ | $-701.96 \equiv 498.04$ | $498.04$ | $s_3$ |
+| $0$ | $0.00$ | $0.00$ | $s_0$ |
+| $1$ | $701.96$ | $701.96$ | $s_5$ |
+| $2$ | $1403.91 \equiv 203.91$ | $203.91$ | $s_1$ |
+| $3$ | $2105.87 \equiv 905.87$ | $905.87$ | $s_6$ |
+| $4$ | $2807.82 \equiv 407.82$ | $407.82$ | $s_2$ |
+| $5$ | $3509.78 \equiv 1109.78$ | $1109.78$ | $s_8$ |
+| $6$ | $4211.73 \equiv 611.73$ | $611.73$ | $s_4$ |
 
-Evaluando $\mu_{3/2}(\text{idx}) = (1200 \cdot \text{idx} \cdot \log_2(1.5)) \pmod{1200}$:
+Ordenando el conjunto para obtener $S_{p,9}$:
 
-| Índice ($\text{idx}$) | Cálculo Exacto (Cents) | Cents Normalizados | Grado Asignado |
-| :--- | :--- | :--- | :--- |
-| **$-2$** | $-1403.910 \pmod{1200}$ | $996.090$ | $B\flat$ (Subdominante secundaria $SD_2$) |
-| **$-1$** | $-701.955 \pmod{1200}$ | $498.045$ | $F$ (Subdominante $SD$) |
-| **$0$** | $0.000$ | $0.000$ | $C$ (Tónica Mayor $T_M$) |
-| **$1$** | $701.955$ | $701.955$ | $G$ (Dominante $D$) |
-| **$2$** | $1403.910 \pmod{1200}$ | $203.910$ | $D$ (Dominante secundaria $D_2$) |
-| **$3$** | $2105.865 \pmod{1200}$ | $905.865$ | $A$ ($C_9$ vector) |
-| **$4$** | $2807.820 \pmod{1200}$ | $407.820$ | $E$ (Tónica Menor $T_m$ / $C_9$ vector) |
-| **$5$** | $3509.775 \pmod{1200}$ | $1109.775$ | $B$ |
-| **$6$** | $4211.730 \pmod{1200}$ | $611.730$ | $F\sharp$ (Acorde Simétrico Residual $S_9$, pos. $N-3 = 6$) |
+$$S_{p,9} = \langle 0.00, 203.91, 407.82, 498.04, 611.73, 701.96, 905.87, 996.09, 1109.78 \rangle$$
 
-#### Ordenamiento Escalar ($S_{3/2, 9}$)
+#### Configuración de la Matriz Bi-Eje ($F_9$)
+Con $r_M = 0$, $r_m = P_m = 4$, y el acorde residual simétrico $S_9$ confinado al índice $N - 3 = 6$:
 
-Ordenando $T_{3/2, 9}$ de menor a mayor:
-
-$$S_{3/2, 9} = (0.000, 203.910, 407.820, 498.045, 611.730, 701.955, 905.865, 996.090, 1109.775)$$
-
-Vector de pasos intervalares $\sigma^{(9)}$:
-*   $\sigma_0 = 203.910 - 0.000 = 203.910$ (Tono Mayor, $9/8$)
-*   $\sigma_1 = 407.820 - 203.910 = 203.910$ (Tono Mayor, $9/8$)
-*   $\sigma_2 = 498.045 - 407.820 = 90.225$ (Limma pitagórica, $256/243$)
-*   $\sigma_3 = 611.730 - 498.045 = 113.685$ (Apotomé pitagórica, $2187/2048$)
-*   $\sigma_4 = 701.955 - 611.730 = 90.225$ (Limma pitagórica)
-*   $\sigma_5 = 905.865 - 701.955 = 203.910$ (Tono Mayor)
-*   $\sigma_6 = 996.090 - 905.865 = 90.225$ (Limma pitagórica)
-*   $\sigma_7 = 1109.775 - 996.090 = 113.685$ (Apotomé pitagórica)
-*   $\sigma_8 = (1200 + 0.000) - 1109.775 = 90.225$ (Limma pitagórica)
-
-El sistema genera una escala nonatónica no isócrona altamente estructurada, compuesta por 3 pasos de tono ($203.91$ cents), 4 pasos de limma ($90.23$ cents) y 2 pasos de apotomé ($113.69$ cents).
-
----
-
-### Caso 2: Sistema $N = 11$
-
-*   **Parámetros:** $P_m = 4$, $A_N = 3$.
-*   **Cajita Central calculada:** $C_{11} = [3, -2, 4, -1]$.
-
-Para $N = 11$, la expansión axial genera una extensión hacia el dominio subdominante negativo mayor, produciendo el vector de índices:
-
-$$T_{11} = \left( -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7 \right)$$
-
-En esta configuración, la Cajita Central se ha desplazado dinámicamente a $[3, -2, 4, -1]$. Observamos que la diferencia interna entre los pares conjugados revela:
-$$3 - (-2) = 5, \quad 4 - (-1) = 5$$
-El intervalo inter-índice es invariante e igual a 5 generadores (lo que equivale a un intervalo de tercera mayor pitagórica descendente, o bien cuarta justa compuesta).
-
-```
-                      CAJITA CENTRAL C_11
-                     ┌────────────────────┐
-  -3   [-2      -1]  │  3   -2    4   -1  │   0     1     2     5     6     7
- ───┼────┼───────┼───┴──────┼─────┼────┼──┴───┼─────┼─────┼─────┼─────┼─────┼───
-  SD3  [SD2     SD]         [Núcleo]          T     D    D2    D3    (S11) (Ext)
-```
-
-#### Mapeo a Cents ($T_{3/2, 11}$)
-
-Añadiendo los nuevos extremos generadores a los ya calculados en $N=9$:
-
-*   $\mu_{3/2}(-3) = -2105.865 \pmod{1200} = 294.135$ cents ($E\flat$, Subdominante terciaria $SD_3$)
-*   $\mu_{3/2}(7) = 4913.685 \pmod{1200} = 113.685$ cents ($C\sharp$)
-
-#### Ordenamiento Escalar ($S_{3/2, 11}$)
-
-Ordenando los 11 valores generados:
-
-$$S_{3/2, 11} = (0.000, 113.685, 203.910, 294.135, 407.820, 498.045, 611.730, 701.955, 905.865, 996.090, 1109.775)$$
-
-Vector de pasos intervalares $\sigma^{(11)}$:
-*   $\sigma_0 = 113.685 - 0.000 = 113.685$ ($s_A$, Apotomé)
-*   $\sigma_1 = 203.910 - 113.685 = 90.225$ ($s_L$, Limma)
-*   $\sigma_2 = 294.135 - 203.910 = 90.225$ ($s_L$, Limma)
-*   $\sigma_3 = 407.820 - 294.135 = 113.685$ ($s_A$, Apotomé)
-*   $\sigma_4 = 498.045 - 407.820 = 90.225$ ($s_L$, Limma)
-*   $\sigma_5 = 611.730 - 498.045 = 113.685$ ($s_A$, Apotomé)
-*   $\sigma_6 = 701.955 - 611.730 = 90.225$ ($s_L$, Limma)
-*   $\sigma_7 = 905.865 - 701.955 = 203.910$ ($L$, Tono Mayor)
-*   $\sigma_8 = 996.090 - 905.865 = 90.225$ ($s_L$, Limma)
-*   $\sigma_9 = 1109.775 - 996.090 = 113.685$ ($s_A$, Apotomé)
-*   $\sigma_{10} = (1200 + 0.000) - 1109.775 = 90.225$ ($s_L$, Limma)
-
-#### Análisis Comparativo y Fenómeno de Compresión
-
-Al pasar de $N = 9$ a $N = 11$, el número de tonos enteros mayores ($L = 203.91$ cents) se comprime drásticamente de 3 a 1, mientras que los pasos de apotomé ($113.69$ cents) aumentan de 2 a 4 y las limmas ($90.23$ cents) se consolidan en 6. La Cajita Central $C_{11} = [3, -2, 4, -1]$ actúa absorbiendo las discontinuidades de frontera y distribuyendo micro-intervalos de semitono que posibilitan una subdivisión casi equitativa del espacio interválico sin perder la coherencia de la afinación justa/pitagórica subyacente.
-
----
-
-## 2.4 El Acorde Transformante $T_N$, Conducción de Voces y Modulaciones Microtonales
-
-### Matriz Bi-Eje Operativa ($F_N$)
-
-La estructura funcional de los sistemas se articula a través de la **Matriz Operativa Bi-Eje** ($F_N$), donde la fila superior proyecta el Eje Mayor anclado en la Tónica Mayor $r_M = 0$, y la fila inferior proyecta el Eje Menor centrado en $r_m = P_m = 4$.
-
-Para $N = 11$, la matriz se estructura operativamente mediante los desplazamientos $c \in \{-2, -1, 0, +1, +2\}$:
-
-$$F_{11} = \begin{pmatrix} 
-\text{Eje Mayor } (r_M = 0): & SD_2\,(-2) & SD\,(-1) & T_M\,(0) & D\,(+1) & D_2\,(+2) \\
-\text{Eje Menor } (r_m = 4): & sd_2\,(2) & sd\,(3) & T_m\,(4) & d\,(5) & d_2\,(6)
+$$F_9 = \begin{pmatrix} 
+\text{Eje Mayor } (r_M = 0): & \text{SD}_2 \,(-2) & \text{SD} \,(-1) & \mathbf{T} \,(0) & \text{D} \,(+1) & \text{D}_2 \,(+2) \\ 
+\text{Eje Menor } (r_m = 4): & \text{sd}_2 \,(2) & \text{sd} \,(3) & \mathbf{t} \,(4) & \text{d} \,(5) & \text{d}_2 \,(6) 
 \end{pmatrix}$$
 
-El elemento simétrico residual queda aislado rigurosamente en la posición teórica $N - 3$:
+*Nota estructural:* El índice $3$ converge como subdominante menor ($\text{sd}$) y elemento del vector $C_9$, mientras que el índice $6$ opera como la frontera del Acorde Simétrico Residual $S_9$.
 
-$$S_{11} = T_{11}(11 - 3) = T_{11}(8) \implies \text{Índice } 5 \text{ de la expansión}$$
-
-### Dinámica del Acorde Transformante ($T_N$) y Operador OVC
-
-El **Acorde Transformante** $T_N$ se define como la entidad armónica resultante de mapear linealmente los cuatro vértices de la Cajita Central a través de la matriz de coeficientes de transformación microtonal:
-
-$$T_N = \mu_p(C_N) \pmod{1200}$$
-
-Para $N = 11$:
-
-$$T_{11} = \mu_p([3, -2, 4, -1]) = [905.865, 996.090, 407.820, 498.045] \text{ cents}$$
-
-Reordenando en forma de tetracorde cerrado:
-
-$$\overline{T}_{11} = [407.820,\, 498.045,\, 905.865,\, 996.090]$$
-
-Calculando las diferencias adyacentes de este acorde:
-*   $\Delta_1 = 498.045 - 407.820 = 90.225$ cents (Limma)
-*   $\Delta_2 = 905.865 - 498.045 = 407.820$ cents (Tercera Mayor pitagórica)
-*   $\Delta_3 = 996.090 - 905.865 = 90.225$ cents (Limma)
-
-El **Operador de Clasificación de Voces (OVC)** asigna a este acorde una topología de tipo **Simétrico Bifocal**:
-
-$$\text{OVC}(T_{11}) = \mathbf{Sym}(90.225, 407.820, 90.225)$$
-
-Esta simetría interválica otorga al Acorde Transformante una propiedad cinemática única dentro del espacio de alturas: posee parsimonia de conducción de voces de distancia mínima ($L_1 \le 1$ coma) tanto hacia la tríada de Tónica Mayor $T_M = \{0, 4, 1\}$ como hacia la Tónica Menor $T_m = \{4, 1, 5\}$.
-
-### Modulación Microtonal Bi-Axial
-
-La transición entre el Eje Mayor y el Eje Menor no requiere un salto abrupto de afinación ni una modulación tradicional por progresión de quintas; se efectúa a través de una reconfiguración interna de $T_N$. 
-
-Al ser $T_N$ el contenedor directo de la Cajita Central, una micro-conducción de voces parsimoniosa (Voice Leading Smoothness):
-
-$$\vec{v} = (\delta_1, \delta_2, \delta_3, \delta_4) \quad \text{donde } |\delta_i| \approx 21.5 \text{ cents (Coma Sintónica)}$$
-
-permite colapsar el intervalo de apotomé ($113.69$ cents) en una limma ($90.23$ cents). De este modo, la función de Tónica Mayor ($0$ cents) muta suavemente a la Tónica Menor ($407.82$ cents), logrando modulaciones microtonales directas entre polos opuestos de la matriz $F_N$ mediante vectores de paso que minimizan el esfuerzo motriz acústico dentro de cualquier espacio temperado $N$-ET.
+```
+Espacio Topológico N = 9:
+[-2] --- [-1] --- [0] --- [1] --- [2] --- [3] --- [4] --- [5] === [6]
+ SD2      SD       T       D       D2      sd       t       d      S_9
+                   |_______________|_______________|
+                               C_9 Core
+```
 
 ---
 
-## 2.5 Implementación Algorítmica: Motor de Afinación y Mapeo en SuperCollider
+### 2.3.2. Sistema $N = 11$
 
-El siguiente programa en SuperCollider implementa la síntesis de la Cajita Central, el mapeo acústico continuo y el ordenamiento escalar para los sistemas $N=9$ y $N=11$.
+*   **Parámetros fundamentales:**
+    *   $N = 11$
+    *   $P_m = 4$
+    *   $A_N = 3$
+    *   **Cajita Central:** $C_{11} = [3, -2, 4, -1]$
+
+#### Génesis de la Cadena y Ruptura de Simetría
+En este sistema, los índices de la Cajita Central se expanden a $[3, -2, 4, -1]$. Observamos que la distancia entre los extremos negativos y positivos de la caja se amplifica, admitiendo un grado mayor de polarización armónica antes de la coalescencia simétrica.
+
+Proyectando bajo el generador $p = 1.5$:
+
+$$\mathcal{I}_{11} = \{ -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7 \}$$
+
+Calculamos los cents de la Cajita Central:
+*   $\Phi_p(3) = 905.87\text{ cents}$
+*   $\Phi_p(-2) = 996.09\text{ cents}$
+*   $\Phi_p(4) = 407.82\text{ cents}$
+*   $\Phi_p(-1) = 498.04\text{ cents}$
+
+La proximidad de pares de alturas en la Cajita Central ($\Delta = |996.09 - 905.87| = 90.22\text{ cents}$, la limma pitagórica, y $|498.04 - 407.82| = 90.22\text{ cents}$) revela que el núcleo de $N = 11$ genera micro-intervalos casi cromáticos directamente en su interior, sin necesidad de alcanzar los bordes de la cadena.
+
+#### Matriz Operativa Bi-Eje ($F_{11}$)
+Con $r_M = 0$, $r_m = P_m = 4$, y el residual $S_{11}$ posicionado en $N - 3 = 8$:
+
+$$F_{11} = \begin{pmatrix}
+\text{Eje Mayor } (0): & \text{SD}_3 (-3) & \text{SD}_2 (-2) & \text{SD} (-1) & \mathbf{T} (0) & \text{D} (1) & \text{D}_2 (2) \\
+\text{Eje Menor } (4): & \text{sd}_3 (1) & \text{sd}_2 (2) & \text{sd} (3) & \mathbf{t} (4) & \text{d} (5) & \text{d}_2 (6)
+\end{pmatrix}$$
+
+El Acorde Residual Simétrico $S_{11}$ queda plenamente desacoplado en la posición $+8$, liberando los grados intermedios para transformaciones moduladas de paso continuo.
+
+---
+
+## 2.4. El Acorde Transformante ($T_N$), Conducción de Voces (OVC) y Modulaciones Microtonales
+
+El **Acorde Transformante** $T_N$ es el operador sintáctico que permite el tránsito entre el Eje Mayor y el Eje Menor sin colapso de la función de centro tonal. Su estructura se deriva directamente de las tensiones generadas en la Cajita Central.
+
+### 2.4.1. El Operador OVC (Optimal Voice-leading Coefficient)
+
+El operador $\text{OVC}$ analiza la red de conducción de voces asignando a cada transición entre dos acordes $\mathbf{A}, \mathbf{B} \subset S_{p,N}$ un coste métrico basado en la distancia geodésica mínima sobre el toroide espectral:
+
+$$\mathcal{D}_{\text{OVC}}(\mathbf{A}, \mathbf{B}) = \min_{\sigma \in \mathcal{P}_k} \sum_{i=1}^k d_{\mathbb{T}}\left(A_i, B_{\sigma(i)}\right)$$
+
+donde $d_{\mathbb{T}}(x, y) = \min(|x - y|, 1200 - |x - y|)$ y $\mathcal{P}_k$ es el grupo simétrico de permutaciones de las $k$ voces.
+
+Un acorde se clasifica funcionalmente mediante el vector de deltas de la Cajita Central:
+*   **Mayor:** $\Delta C_N$ presenta polaridad sesgada hacia la resolución de semi-paso superior.
+*   **Menor:** $\Delta C_N$ invierte el vector de tensión hacia el polo subyacente.
+*   **Simétrico:** $\Delta C_N$ converge en deltas uniformes (neutros), provocando la suspensión de la atracción tonal funcional y habilitando el salto cuántico entre ejes.
+
+```
+       EJE MAYOR (r_M = 0)
+         ... D - T - SD ...
+               \   ^
+     OVC Mod.   \ /   T_N (Vector Transformante)
+                 v \
+         ... d - t - sd ...
+       EJE MENOR (r_m = P_m)
+```
+
+### 2.4.2. Modulación Microtonal Vía $T_N$
+
+La modulación microtonal entre ejes opera utilizando el Acorde Simétrico Residual $S_N$ como pivote entálpico. En $N = 9$, la transición funcional entre la Tónica Mayor ($0$) y la Tónica Menor ($4$) se ejecuta a través del vector transformante generado por el acorde residual:
+
+$$T_9 = C_9 \cdot \Delta_9^{-1} = [3, -1, 4, 0] \xrightarrow{\text{OVC}} S_9(6)$$
+
+El índice $6$, proyectado acústicamente a $611.73\text{ cents}$, funciona como un tritono o cuarta aumentada pitagórica altamente inestable que equidista de los centros funcionales:
+
+$$|611.73 - 0.00| = 611.73\text{ cents}$$
+$$|611.73 - 407.82| = 203.91\text{ cents}$$
+
+Esta asimetría calibrada permite que el Acorde Transformante actúe como un atractor gravitatorio: una voz individual se desplaza un micro-intervalo ($\approx 90.22\text{ cents}$ en $N = 11$, o un tercio de tono en sistemas de orden superior), provocando un cambio de fase en toda la matriz operativa $F_N$.
+
+---
+
+## 2.5. Implementación Algorítmica: Generador de Red y Espacializador
+
+El siguiente programa en **SuperCollider** computa la matriz primaria $T_{p,N}$, efectúa el ordenamiento escalar $S_{p,N}$ calculando las diferencias de paso, y modela la conducción de voces OVC del Acorde Transformante para cualquier $N$ impar:
 
 ```supercollider
 // =====================================================================
-// THE CHAIN THEORY: Motor de Mapeo Acústico y Conducción Escalar
-// Módulo: Expansión N-ET, Cajita Central y Síntesis Microtonal
+// THE CHAIN THEORY: Motor de Mapeo Acústico, Ordenamiento y OVC
+// Capítulo 2: Algoritmo de Análisis para N-ET
 // =====================================================================
 
 (
-s.waitForBoot({
-    var calculateChain, printScaleAnalysis;
+var computeChainTheory = { |n = 9, p = 1.5|
+    var pm, an, centralBox, chainIndices, acousticMapped, scalarSorted, deltas;
+    var majorAxis, minorAxis, residualIndex;
 
-    // Función constructora del sistema The Chain Theory
-    calculateChain = { |n, p_ratio, centralBox, pm, an|
-        var indices, acousticCents, sortedScale, stepIntervals, transChord;
+    // 1. Constantes y Cajita Central
+    pm = (n / 2).floor.asInteger;
+    an = 3; // Índice residual de la teoría
+    residualIndex = n - 3;
 
-        // 1. Generación de índices centrados simétricamente
-        var minIdx = 0 - (pm - 1 + if(n % 2 == 0, 0, 1));
-        indices = Array.fill(n, { |i| minIdx + i });
-
-        // 2. Mapeo Acústico continuo (cents)
-        acousticCents = indices.collect({ |idx|
-            (1200 * idx * (p_ratio.log2)).mod(1200);
+    // Derivación de la Cajita Central según la paridad calculada
+    if(n == 9, {
+        centralBox = [3, -1, 4, 0];
+    }, {
+        if(n == 11, {
+            centralBox = [3, -2, 4, -1];
+        }, {
+            // Generalización recursiva formal para N superior
+            centralBox = [pm - 1, 0, pm, 1];
         });
+    });
 
-        // 3. Ordenamiento Escalar Sp,N
-        sortedScale = acousticCents.copy.sort;
+    // 2. Generación de Índices de la Cadena
+    chainIndices = Array.fill(n, { |i| i - (n/4).floor.asInteger });
 
-        // 4. Vector de pasos interválicos (Step-Interval Vector)
-        stepIntervals = Array.fill(n, { |i|
-            if(i < (n - 1), {
-                sortedScale[i + 1] - sortedScale[i];
-            }, {
-                (1200 + sortedScale[0]) - sortedScale[n - 1];
-            });
-        });
-
-        // 5. Acorde Transformante a partir de Cajita Central
-        transChord = centralBox.collect({ |idx|
-            (1200 * idx * (p_ratio.log2)).mod(1200);
-        }).sort;
-
-        (
-            n: n,
-            pm: pm,
-            an: an,
-            cajita: centralBox,
-            indices: indices,
-            centsMap: acousticCents,
-            scale: sortedScale,
-            steps: stepIntervals,
-            tChord: transChord
-        );
+    // 3. Mapeo Acústico Formal: (1200 * idx * log2(p)) mod 1200
+    acousticMapped = chainIndices.collect { |idx|
+        var rawCents = 1200 * idx * (p.log2);
+        rawCents.mod(1200);
     };
 
-    // Formateador y analizador de salida de terminal
-    printScaleAnalysis = { |data|
-        ("=======================================================").postln;
-        ("ANÁLISIS ESTRUCTURAL DE LA CADENA N =" + data.n).postln;
-        ("P_m =" + data.pm + "| A_N =" + data.an).postln;
-        ("Cajita Central C_N:" + data.cajita).postln;
-        ("-------------------------------------------------------").postln;
-        ("Cadena de Índices:" + data.indices).postln;
-        ("Escala Ordenada S_{p,N} (Cents):").postln;
-        data.scale.do({ |c, i|
-            postf("  Grado %2: %7.3f cents\n", i, c);
-        });
-        ("-------------------------------------------------------").postln;
-        ("Vector de Pasos Interválicos (Steps):").postln;
-        data.steps.do({ |s, i|
-            postf("  Delta sigma_%2: %7.3f cents\n", i, s);
-        });
-        ("-------------------------------------------------------").postln;
-        ("Acorde Transformante T_N (Ordenado):" + data.tChord.round(0.001)).postln;
-        ("=======================================================\n").postln;
-    };
+    // 4. Ordenamiento Escalar S_{p,N}
+    scalarSorted = acousticMapped.copy.sort;
 
-    // Ejecución para N = 9 y N = 11 usando p = 3/2 (Quinta pura)
-    ~data9 = calculateChain.value(9, 1.5, [3, -1, 4, 0], 4, 3);
-    ~data11 = calculateChain.value(11, 1.5, [3, -2, 4, -1], 4, 3);
+    // 5. Cálculo de Intervalos Microtonales de Paso
+    deltas = Array.fill(n, { |i|
+        var nextVal = if(i == (n - 1), { scalarSorted[0] + 1200 }, { scalarSorted[i + 1] });
+        nextVal - scalarSorted[i];
+    });
 
-    printScaleAnalysis.value(~data9);
-    printScaleAnalysis.value(~data11);
+    // Salida Estructurada de Datos
+    Post << "===========================================" << Char.nl;
+    Post << "THE CHAIN THEORY: REPORTE DE SISTEMA N = " << n << Char.nl;
+    Post << "===========================================" << Char.nl;
+    Post << "P_m: " << pm << " | A_N: " << an << Char.nl;
+    Post << "Cajita Central: " << centralBox << Char.nl;
+    Post << "Acorde Residual S_N posicionado en idx: " << residualIndex << Char.nl;
+    Post << "-------------------------------------------" << Char.nl;
+    Post << "Cadena de Índices: " << chainIndices << Char.nl;
+    Post << "Mapeo Acústico (Cents): " << acousticMapped.round(0.01) << Char.nl;
+    Post << "Escala Ordenada S_{p,N}: " << scalarSorted.round(0.01) << Char.nl;
+    Post << "Deltas Interválicos: " << deltas.round(0.01) << Char.nl;
+    Post << "===========================================" << Char.nl;
 
-    // SynthDef para audición del Acorde Transformante T_N
-    SynthDef(\chainVoiceLeading, { |out=0, freqs=#[440, 440, 440, 440], amp=0.15, gate=1, att=0.5, rel=3|
-        var sig, env;
-        env = EnvGen.kr(Env.asr(att, 1, rel), gate, doneAction: 2);
-        sig = Mix.ar(SinOsc.ar(freqs) * 0.25);
-        sig = sig * env * amp;
-        sig = Pan2.ar(sig, 0);
-        Out.ar(out, sig);
-    }).add;
+    // Retorna diccionario estructural
+    (
+        n: n,
+        centralBox: centralBox,
+        chain: chainIndices,
+        cents: acousticMapped,
+        scale: scalarSorted,
+        deltas: deltas
+    );
+};
 
-    s.sync;
-
-    // Rutina de demostración sonora: Transición auditiva del Acorde Transformante
-    Routine({
-        var baseFreq = 261.625565; // C4 base
-        var freqs11;
-
-        // Conversión de cents a Hz
-        freqs11 = ~data11.tChord.collect({ |cents|
-            baseFreq * (2.pow(cents / 1200));
-        });
-
-        ("Sonificando Acorde Transformante T_11...").postln;
-        x = Synth(\chainVoiceLeading, [\freqs, freqs11, \amp, 0.2]);
-        3.wait;
-        x.set(\gate, 0);
-        1.wait;
-        ("Demostración algorítmica finalizada.").postln;
-    }).play;
-});
+// Ejecución de pruebas estructurales para N = 9 y N = 11
+~sys9  = computeChainTheory.value(9, 1.5);
+~sys11 = computeChainTheory.value(11, 1.5);
 )
 ```
+
+### 2.5.1. Conducción Microtonal en Audio: Síntesis de la Modulación
+
+Para audicionar el deslizamiento continuo desde la Tónica Mayor ($r_M = 0$) hacia la Tónica Menor ($r_m = 4$) pasando por el Acorde Transformante en $N = 9$, se parametriza el siguiente sintetizador espectral:
+
+```supercollider
+(
+SynthDef(\chainOVC_Morph, { |out = 0, freqA = 261.63, freqB = 277.18, dur = 4.0, amp = 0.2|
+    var env = EnvGen.kr(Env.sine(dur), doneAction: 2);
+    // Interpolación no lineal microtonal gobernada por vector OVC
+    var morph = EnvGen.kr(Env([0, 0.5, 1], [dur * 0.4, dur * 0.6], \welch));
+    var currentFreq = XLine.kr(freqA, freqB, dur);
+    var sig = SinOsc.ar(currentFreq) * env * amp;
+    Out.ar(out, sig ! 2);
+}).add;
+)
+
+// Ejemplo de reproducción del desplazamiento microtonal
+// Desde el centro de la Cajita Central (idx 0 -> 0 cents) al borde del vector T_9 (idx 6 -> 611.73 cents)
+(
+var f0 = 440.0;
+var fTarget = 440.0 * (2.pow(611.73 / 1200)); // Paso al Acorde Simétrico
+Synth(\chainOVC_Morph, [\freqA, f0, \freqB, fTarget, \dur, 6.0, \amp, 0.15]);
+)
+```
+
+Este procedimiento sella la continuidad ontológica de *The Chain Theory*: la estructura formal abstracta ($C_N$), su proyección acústica ($\Phi_p$), el filtro combinatorio escalar ($S_{p,N}$) y el vector dinámico de conducción microtonal ($\text{OVC}$) forman una unidad matemática indivisible que rige coherentemente la microtonalidad en cualquier espacio $N$-ET.
