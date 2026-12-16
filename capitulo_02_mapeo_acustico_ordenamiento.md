@@ -1,245 +1,220 @@
-# Capítulo 2: Mapeo Acústico, Ordenamiento Escalar y Expansión de $N$-ET
+# CAPÍTULO 2: Mapeo Acústico, Ordenamiento Escalar y Expansión de $N$-ET
 
 ---
 
-## 2.1. Formalización de la Cajita Central y Mapeo Acústico Microtonal
+## 2.1 Mapeo Acústico e Intervalos Microtonales desde la Cajita Central
 
-El comportamiento armónico y escalar de un sistema de temperamento igual de $N$ divisiones ($N$-ET) no depende exclusivamente de su capacidad para aproximar la serie armónica tradicional (límites 3, 5 o 7), sino de la topología interválica interna inducida por sus generadores cíclicos y atractores estructurales. Definimos formalmente la **Cajita Central** $\mathbf{C}_N$ como un 4-vector ordenado en el anillo modular de clases de alturas $\mathbb{Z}_N$:
+La formalización de los temperamentos de división igual de la octava ($N$-ET) exige trascender la noción euclidiana de afinación y adentrarse en la geometría proyectiva del espacio interválico modular $\mathbb{Z}_N$. En este marco, la **Cajita Central** se define como la matriz o vector de proyección basal:
 
-$$\mathbf{C}_N = [\kappa_1, \kappa_2, \kappa_3, \kappa_4] \in \mathbb{Z}_N^4$$
+$$C_N = [c_1, c_2, c_3, c_4] \in \mathbb{Z}_N^4$$
 
-Este vector condensa las tensiones axiales y las polaridades mínimas del sistema, donde:
-* $\kappa_1$ opera como el eje de articulación armónica (frecuentemente ligado al atractor estructural $A_N$).
-* $\kappa_2$ describe la inflexión sub-básica o desviación micrométrica negativa.
-* $\kappa_3$ formaliza la proyección del generador primario ($P_m$).
-* $\kappa_4$ actúa como ancla o punto de reposo referencial (frecuentemente el unísono funcional $\mathbf{0}$ o la subtónica microtonal modular).
+Este operador codifica las relaciones de distorsión y anclaje armónico de las razones primarias sobre el retículo acústico generado por los armónicos impares $\{3, 5, 7\}$. 
 
-### 2.1.1. Función de Mapeo Acústico Continuo
+En el espacio continuo de frecuencias, un intervalo se expresa mediante la razón racional $p/q$, cuya equivalencia logarítmica en cents está dada por:
 
-Para evaluar el impacto psicoacústico de $\mathbf{C}_N$, establecemos el homomorfismo de proyección de alturas $\Phi_N: \mathbb{Z}_N \to \mathbb{R}^+$ que mapea el índice modal $k \in \mathbb{Z}_N$ al continuo de frecuencias audibles (en Hertz), anclado a una frecuencia base $f_0$:
+$$\Phi(p/q) = 1200 \log_2\left(\frac{p}{q}\right)$$
 
-$$\Phi_N(k) = f_0 \cdot 2^{\frac{k}{N}}$$
+La cuantización inherente a un sistema $N$-ET induce un mapeo lineal y regularizante $M_N: \mathbb{Q}^+ \to \mathbb{Z}_N$, tal que el tamaño del paso unitario del sistema es:
 
-Equivalentemente, la amplitud interválica en el espacio logarítmico de cents viene dada por:
+$$\delta_N = \frac{1200}{N} \quad [\text{cents}]$$
 
-$$\cent(k) = k \cdot \left(\frac{1200}{N}\right)$$
+Para un vector de la Cajita Central $C_N$, cada componente $c_i$ representa el desplazamiento discreto (positivo, nulo o negativo) en unidades de paso $\delta_N$ respecto a un nodo de referencia generativo. La desviación acústica o error interválico $\varepsilon(c_i)$ respecto a la consonancia pura asociada $\Phi_i$ se expresa como:
 
-La correspondencia armónica de la Cajita Central se explicita proyectando cada componente $\kappa_i$ sobre el espectro de cocientes de números primos mediante la métrica de Tenney o la divergencia de Benedetti. La Cajita Central codifica un conjunto canónico de vectores interválicos que minimizan el error de aproximación para una combinación particular de armónicos impares (e.g., 3, 5, 7, 11).
+$$\varepsilon(c_i) = c_i \cdot \delta_N - \Phi_i$$
 
-```
-          [ κ₁: Atractor A_N ] ────── (Eje Estructural)
-                   │
-                   │  Vector Interválico Δ = [κ₃ - κ₁, κ₁ - κ₂, ...]
-                   ▼
-          [ κ₃: Generador P_m ] ───── (Eje Proyectivo Dinámico)
-                   │
-    ┌──────────────┴──────────────┐
-    ▼                             ▼
-[ κ₂: Contrapeso Negativo ]   [ κ₄: Nodo Cero / Cierre ]
-```
+La Cajita Central actúa como el operador de compresión interválica de los armónicos fundamentales:
+* $c_1$ y $c_3$ operan como las **columnas de contención estructural** (asociadas a aproximaciones de la quinta justa $3/2$ y las terceras mayores/neutras $5/4$).
+* $c_2$ y $c_4$ modulan los **grados de inflexión microtonal** (desviaciones activas que absorben la coma sintónica o tensiones septimales $7/4$).
 
-A partir del tensor de diferencias $\Delta_{ij} = (\kappa_i - \kappa_j) \pmod N$, se derivan los intervalos generadores del espacio sonoro. Si $\gcd(P_m, N) = 1$, la proyección iterada de $\kappa_3$ genera la totalidad del espacio $\mathbb{Z}_N$, pero su interacción con $\kappa_1$ y $\kappa_2$ fija los umbrales de disonancia sensorial y rugosidad espectral intrínsecos al sistema.
+La correlación armónica $A_N$ y el peso métrico $P_m$ emergen como invariantes topológicos que delimitan el grado de dispersión acústica del sistema:
+
+$$P_m = \sum_{i=1}^4 |c_i| - \kappa_N, \quad A_N = \gcd(N, c_1 \cdot c_3 - c_2 \cdot c_4)$$
+
+donde $\kappa_N$ es un factor de corrección de paridad dependiente de la periodicidad del retículo. La interacción entre $P_m$ y $A_N$ establece la tensión entre rigidez estructural y flexibilidad conectiva en el continuo microtonal.
 
 ---
 
-## 2.2. Generación y Ordenamiento Escalar: Grados de Paso y Simetría de la Cadena Tonal
+## 2.2 Ordenamiento Escalar, Grados de Paso y Simetría Tonal en Sistemas $N$-ET
 
-La transición de una estructura interválica pura (representada por $\mathbf{C}_N$) a una escala practicable exige un algoritmo de despliegue y ordenamiento. Este proceso se descompone en dos fases: la **propagación del generador primario** y el **ordenamiento proyectivo escalar**.
+La generación de escalas a partir de $C_N$ no responde a una mera interpolación aritmética, sino a la órbita de una transformación cíclica actuando sobre el conjunto cociente $\mathbb{Z}_N$. Sea el generador de la cadena tonal $g \in \mathbb{Z}_N$, definido fundamentalmente por el valor de anclaje de la quinta temperada del sistema ($g = \text{round}(N \log_2(1.5))$ o derivado directamente de la componente principal de $C_N$). 
 
-### 2.2.1. Cadena de Proyección Cíclica
+La cadena tonal se expande como el conjunto cíclico:
 
-Dada la unidad primaria $P_m \in \mathbb{Z}_N$, la órbita de proyección $\mathcal{O}_N(P_m)$ generada a partir del elemento neutro $0$ viene determinada por el conjunto ordenado de clases laterales:
+$$\Omega_k = \{k \cdot g \pmod N \mid k \in \mathbb{Z}\}$$
 
-$$\mathcal{O}_N(P_m) = \{ x_m \in \mathbb{Z}_N \mid x_m = (m \cdot P_m) \pmod N, \quad m \in \{0, 1, \dots, N-1\} \}$$
+El proceso de **ordenamiento escalar** se formaliza proyectando los elementos del subconjunto $\Omega_k$ en el intervalo normalizado $[0, N)$ mediante una relación de orden estricto:
 
-Dado que $\gcd(P_m, N) = 1$, el mapeo $m \mapsto (m \cdot P_m) \pmod N$ es un automorfismo del grupo aditivo modular $(\mathbb{Z}_N, +)$. Esta secuencia ordenada de proyección conforma la **cadena tonal**.
+$$0 = s_0 < s_1 < s_2 < \dots < s_{m-1} < N$$
 
-### 2.2.2. Grados de Paso y Ordenamiento en el Dominio Periódico
+Las diferencias consecutivas $\Delta_j = s_{j+1} - s_j$ definen el **vector de pasos** $\vec{\Delta} = (\Delta_0, \Delta_1, \dots, \Delta_{m-1})$, que manifiesta la estructura modal intrínseca del sistema.
 
-Para obtener la escala escalar concreta $\mathcal{S}_N \subset [0, 1200)$ cents, se aplica la función de ordenación monotónica estrictamente creciente $\operatorname{Sort}(\cdot)$ sobre las clases proyectadas:
+### Grados de Paso y Simetría Reticular
 
-$$\mathcal{S}_N = \operatorname{Sort}(\mathcal{O}_N(P_m)) = \{0, 1, 2, \dots, N-1\}$$
+En sistemas no residuales donde $\gcd(g, N) = 1$, la escala generada presenta simetría bilateral si y solo si la secuencia de intervalos es invariante bajo inversión temporal:
 
-Los intervalos adyacentes en el ordenamiento escalar conforman los **grados de paso** (step sizes) $s_i$:
+$$\Delta_j = \Delta_{m-1-j} \quad \forall j \in \{0, \dots, m-1\}$$
 
-$$s_i = \left( \mathcal{S}_N(i+1) - \mathcal{S}_N(i) \right) \cdot \left(\frac{1200}{N}\right) \equiv \frac{1200}{N} \text{ cents} \quad (\forall i)$$
-
-A nivel de subescalas de orden $K < N$ seleccionadas mediante ventanas convexas de la cadena de proyección $\mathcal{W}_K = \{ (m \cdot P_m) \pmod N \}_{m=0}^{K-1}$, la distribución de grados de paso se organiza bajo el **Teorema de Tres Longitudes** (Three-Gap Theorem / Simetría de Steinhaus), generando como máximo tres clases de intervalos de paso:
-
-$$\Sigma(\mathcal{W}_K) = \{ \alpha, \beta, \gamma \}$$
-
-Cuando $\Sigma$ colapsa a exactamente dos tamaños interválicos, el sistema engendra un conjunto con la propiedad de **Momento de Simetría (MOS)**, equilibrando simetría interválica y polaridad funcional.
-
-### 2.2.3. Simetría Involutiva y Conjugación
-
-La cadena tonal manifiesta simetría bilateral si existe un automorfismo de inversión $I: \mathbb{Z}_N \to \mathbb{Z}_N$ dado por $I(x) = (-x) \pmod N$ que preserva invariante el sistema de adyacencias de $\mathbf{C}_N$. La acción coordinada de traslación e inversión articula el grupo diédrico $D_{2N}$, el cual gobierna las homotopías de la conducción de voces dentro del sistema.
+Los **grados de paso** (passing steps) surgen como elementos de acoplamiento entre los polos armónicos estructurales definidos por los componentes positivos de $C_N$. Estos grados llenan los vacíos del retículo interválico actuando como pivotes de baja inercia escalar. Cuando se expande el universo $N$-ET hacia sistemas mayores, la densidad de estos grados permite la coexistencia de microintervalos neutros (intervalos de tres cuartos de tono, semitonos mayores y menores independientes), garantizando la continuidad motriz en la conducción de voces.
 
 ---
 
-## 2.3. Aplicación Práctica y Análisis Estructural: $N = 9$ y $N = 11$
+## 2.3 Análisis Estructural Exhaustivo: $N=9$ y $N=11$
 
-Analizamos a continuación las propiedades algebraicas, el ordenamiento espectral y los perfiles interválicos de los datos calculados para $N=9$ y $N=11$.
+### 2.3.1 Caso $N = 9$ ET
+
+* **Parámetros del Sistema:**
+  * Tamaño del paso: $\delta_9 = \frac{1200}{9} = 133.33$ cents.
+  * Vector Cajita Central: $C_9 = [3, -1, 4, 0]$.
+  * Indicadores dinámicos: $P_m = 4$, $A_N = 3$.
 
 ```
-Comparativa Espectral de Grados Generadores:
-
-N=9  ET:  |--- 133.3 ---|--- 133.3 ---|--- 133.3 ---|  ==> P_m = 4 (533.3¢), A_N = 3 (400.0¢)
-                                                        [Tercera Mayor Pura = 400.0¢ exacta]
-
-N=11 ET:  |-- 109.1 --|-- 109.1 --|-- 109.1 --|-- 109.1 --| ==> P_m = 4 (436.4¢), A_N = 3 (327.3¢)
-                                                        [Modo Undecimal / Cuarto de tono natural]
+Espacio interválico en 9-ET (Pasos de 133.33 cents):
+Grado:  0       1       2       3       4       5       6       7       8       (9)
+Cents:  0    133.3   266.7   400.0   533.3   666.7   800.0   933.3  1066.7  (1200)
+Armon:  1:1                   5:4?            3:2?                    7:4?     2:1
+C_9:                    [-1]    [3]     [4]    [0]
 ```
+
+#### Desglose Vectorial y Acústico de $C_9$
+1. **$c_1 = 3$**: Corresponde a $3 \times 133.33 = 400.00$ cents. Proyecta una tercera mayor temperada pura acorde al sistema pitagórico-justo ($\Phi(5/4) = 386.31$ cents, $\varepsilon = +13.69$ cents).
+2. **$c_2 = -1$**: Equivale a una desviación de $-133.33$ cents (o paso modal descendente). Funciona como correctivo sub-interválico frente al tritono central o neutro.
+3. **$c_3 = 4$**: Proyecta $4 \times 133.33 = 533.33$ cents. Representa la cuarta justa sobredimensionada ($\Phi(4/3) = 498.04$ cents, $\varepsilon = +35.29$ cents) o la cuasi-quinta defectiva por inversión ($666.67$ cents).
+4. **$c_4 = 0$**: Invariante neutral. Ancla el punto nodal en el unísono/octava modular.
+
+El peso métrico $P_m = 4$ señala una concentración armónica densa. El factor $A_N = 3$ revela una **subestructura simétrica triradial** ($\mathbb{Z}_9 / \langle 3 \rangle \cong \mathbb{Z}_3$); el sistema tiende naturalmente a particionarse en tres regiones aumentadas isomórficas de $400$ cents cada una.
+
+#### Secuencia de Pasos y Configuración Escalar en 9-ET
+Tomando el generador modal primario derivado de $C_9$ (paso $g = 5$, la quinta acústica de $666.67$ cents):
+
+$$\Omega(9) = \{0, 5, 1, 6, 2, 7, 3, 8, 4\}$$
+
+Al reordenar linealmente los grados $\{0, 1, 2, 3, 4, 5, 6, 7, 8\}$ sobre $\mathbb{Z}_9$, el vector de pasos es estrictamente homogéneo: $\vec{\Delta}_9 = (1, 1, 1, 1, 1, 1, 1, 1, 1)$.
+
+Si filtramos la escala pentatónica generada por la Cajita Central tomando el núcleo de anclaje $\{0, c_1, c_3, N-c_3, N-c_1\} = \{0, 3, 4, 5, 6\}$, el ordenamiento resulta:
+
+$$\text{Escala Central}_9 = \{0, 3, 4, 5, 6\} \quad \Longrightarrow \quad \vec{\Delta}_{\text{central}} = (3, 1, 1, 1, 3)$$
+
+Esta estructura evidencia una simetría axial palindrómica alrededor del eje $4.5$ ($600$ cents, tritono ausente en la rejilla impar). Los grados $\{4, 5\}$ forman un clúster microtonal central de $133.33$ cents flanqueado por distancias de tercera mayor ($400$ cents).
 
 ---
 
-### 2.3.1. Caso $N = 9$: Análisis del Sistema Eneatónico
+### 2.3.2 Caso $N = 11$ ET
 
-* Parámetros fundamentales:
-  $$\mathbf{C}_9 = [3, -1, 4, 0] \equiv [3, 8, 4, 0] \pmod 9$$
-  $$P_m = 4, \quad A_N = 3$$
-* Magnitud del grado elemental:
-  $$\delta_9 = \frac{1200}{9} = 133.\overline{3} \text{ cents}$$
+* **Parámetros del Sistema:**
+  * Tamaño del paso: $\delta_{11} = \frac{1200}{11} = 109.09$ cents.
+  * Vector Cajita Central: $C_{11} = [3, -2, 4, -1]$.
+  * Indicadores dinámicos: $P_m = 4$, $A_N = 3$.
 
-#### A. Mapeo Acústico de la Cajita Central $\mathbf{C}_9$
+```
+Espacio interválico en 11-ET (Pasos de 109.09 cents):
+Grado:  0     1     2     3     4     5     6     7     8     9    10    (11)
+Cents:  0   109   218   327   436   545   655   764   873   982  1091   (1200)
+C_11:        [-1]  [-2]   [3]   [4]
+```
 
-| Componente $\kappa_i$ | Valor $\pmod 9$ | Cents exactos | Proyección Acústica Más Cercana | Razón Justa | Desviación |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| $\kappa_1$ ($A_N$) | $3$ | $400.00\,\cent$ | Tercera mayor pura | $5/4$ ($386.31\,\cent$) | $+13.69\,\cent$ |
-| $\kappa_2$ | $-1 \equiv 8$ | $1066.67\,\cent$ | Séptima armónica menor | $9/5$ ($1017.60\,\cent$) | $+49.07\,\cent$ |
-| $\kappa_3$ ($P_m$) | $4$ | $533.33\,\cent$ | Cuarta hiper-aumentada | $27/20$ ($519.55\,\cent$) | $+13.78\,\cent$ |
-| $\kappa_4$ | $0$ | $0.00\,\cent$ | Unísono fundamental | $1/1$ ($0.00\,\cent$) | $0.00\,\cent$ |
+#### Desglose Vectorial y Acústico de $C_{11}$
+1. **$c_1 = 3$**: Corresponde a $3 \times 109.09 = 327.27$ cents. Representa la **tercera neutra** característica, posicionada exactamente a medio camino entre la tercera menor justa ($315.64$ cents) y la mayor ($386.31$ cents). Se aproxima con notable precisión al armónico undecimal $11/9$ ($347.41$ cents, $\varepsilon = -20.14$ cents).
+2. **$c_2 = -2$**: Equivale a $-218.18$ cents. Proyecta un tono entero neutro mayor descendente, amortiguando la distorsión del retículo.
+3. **$c_3 = 4$**: $4 \times 109.09 = 436.36$ cents. Tercera mayor sobredimensionada o cuarta disminuida undecimal, interactuando directamente con el armónico 11 ($11/8 = 551.32$ cents).
+4. **$c_4 = -1$**: Inflexión de $-109.09$ cents. Actúa como el micro-semitono de escape que resuelve asimetrías de conducción modal.
 
-*Propiedad Singular de $N=9$:* El atractor $A_9 = 3$ genera una división perfectamente simétrica del espacio sonoro en tres partes iguales ($3 \times 400\,\cent = 1200\,\cent$), reproduciendo algebraicamente el grupo cíclico de orden tres $\mathbb{Z}_3 \subset \mathbb{Z}_9$. La Cajita Central sitúa como polos fundamentales la tercera mayor euclídea ($400\,\cent$) frente a la sub-cuarta generadora ($P_m = 4 \to 533.33\,\cent$).
+La invariancia de los indicadores ($P_m = 4, A_N = 3$) entre $N=9$ y $N=11$ revela una **homología estructural latente**: ambos sistemas comparten idéntica capacidad de entrelazamiento sintáctico, pero $N=11$ dispersa la tensión armónica sobre una granularidad más fina.
 
-#### B. Generación y Despliegue de la Cadena Tonal
+#### Secuencia de Pasos y Configuración Escalar en 11-ET
+Tomando el generador $g = 7$ ($7 \times 109.09 = 763.64$ cents, aproximación a la quinta justa $\Phi(3/2) = 701.96$ cents, $\varepsilon = +61.68$ cents), la expansión tonal cíclica de 7 notas resulta:
 
-Dado que $\gcd(4, 9) = 1$, $P_m = 4$ es un generador admisible de $\mathbb{Z}_9$. El despliegue de la cadena iterada $\mathcal{O}_9(4)$ resulta en:
+$$\Omega_7(11) = \{0 \cdot 7, 1 \cdot 7, 2 \cdot 7, 3 \cdot 7, 4 \cdot 7, 5 \cdot 7, 6 \cdot 7\} \pmod{11}$$
+$$\Omega_7(11) = \{0, 7, 3, 10, 6, 2, 9\}$$
 
-$$m = 0 \implies 0 \cdot 4 \equiv 0$$
-$$m = 1 \implies 1 \cdot 4 \equiv 4$$
-$$m = 2 \implies 2 \cdot 4 \equiv 8$$
-$$m = 3 \implies 3 \cdot 4 \equiv 3 \quad (\text{Colapso en } A_9)$$
-$$m = 4 \implies 4 \cdot 4 \equiv 7$$
-$$m = 5 \implies 5 \cdot 4 \equiv 2$$
-$$m = 6 \implies 6 \cdot 4 \equiv 6$$
-$$m = 7 \implies 7 \cdot 4 \equiv 1$$
-$$m = 8 \implies 8 \cdot 4 \equiv 5$$
+Ordenando los elementos de menor a mayor en el espacio $[0, 11)$:
 
-Ordenando por clases de altura:
-$$\mathcal{S}_9 = \{0, 1, 2, 3, 4, 5, 6, 7, 8\}$$
+$$\text{Escala Heptatónica}_{11} = \{0, 2, 3, 6, 7, 9, 10\}$$
 
-#### C. Estructura de Subescalas y Simetría
-Si seleccionamos los primeros 6 elementos de la proyección $\mathcal{W}_6 = \{0, 4, 8, 3, 7, 2\}$, su ordenación da $\{0, 2, 3, 4, 7, 8\}$. Las diferencias interválicas consecutivas (en pasos) son:
+Calculando el vector de intervalos consecutivos:
+* $2 - 0 = 2$
+* $3 - 2 = 1$
+* $6 - 3 = 3$
+* $7 - 6 = 1$
+* $9 - 7 = 2$
+* $10 - 9 = 1$
+* $(11 + 0) - 10 = 1$
 
-$$[2, 1, 1, 3, 1, 1]$$
+$$\vec{\Delta}_{11} = (2, 1, 3, 1, 2, 1, 1)$$
 
-La escala exhibe una distribución MOS de dos pasos básicos: pasos de $133.33\,\cent$ y saltos de $266.67\,\cent$ o $400.00\,\cent$, altamente articulada alrededor del eje de simetría $A_9 = 3$.
+Esta escala genera una geometría asimétrica altamente dinámica donde los pasos $1$ ($\approx 109$ cents) operan como grados de paso microtonales que descomponen los saltos mayores de tamaño $2$ ($218$ cents) y $3$ ($327$ cents), posibilitando modulaciones angulares intempestivas en distancias de coma undecimal.
 
 ---
 
-### 2.3.2. Caso $N = 11$: Análisis del Sistema Hendecatónico
+## 2.4 El Acorde Transformante $T_N$: Conducción de Voces y Dinámica Modulatoria
 
-* Parámetros fundamentales:
-  $$\mathbf{C}_{11} = [3, -2, 4, -1] \equiv [3, 9, 4, 10] \pmod{11}$$
-  $$P_m = 4, \quad A_N = 3$$
-* Magnitud del grado elemental:
-  $$\delta_{11} = \frac{1200}{11} \approx 109.09 \text{ cents}$$
+### 2.4.1 Formalización de $T_N$
 
-#### A. Mapeo Acústico de la Cajita Central $\mathbf{C}_{11}$
+El **Acorde Transformante** $T_N$ es el operador armónico polifónico proyectado directamente a partir de la signatura de la Cajita Central:
 
-| Componente $\kappa_i$ | Valor $\pmod{11}$ | Cents exactos | Proyección Acústica Más Cercana | Razón Justa | Desviación |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| $\kappa_1$ ($A_N$) | $3$ | $327.27\,\cent$ | Tercera neutra undecimal menor | $13/11$ ($289.21\,\cent$) o $7/6$ ($266.87\,\cent$) | Intermedio |
-| $\kappa_2$ | $-2 \equiv 9$ | $981.82\,\cent$ | Séptima menor pitagórica neutra | $7/4$ ($968.83\,\cent$) | $+12.99\,\cent$ |
-| $\kappa_3$ ($P_m$) | $4$ | $436.36\,\cent$ | Tercera neutra / Cuarta deficiente | $11/8$ ($551.32\,\cent$) / $9/7$ ($435.08\,\cent$) | **$+1.28\,\cent$** |
-| $\kappa_4$ | $-1 \equiv 10$ | $1090.91\,\cent$ | Séptima mayor sub-temperada | $15/8$ ($1088.27\,\cent$) | $+2.64\,\cent$ |
+$$T_N = \{0, c_1, c_1 + c_3, c_1 + c_3 + c_2\} \pmod N$$
 
-*Propiedad Singular de $N=11$:* $N=11$ es un sistema primo; carece de subgrupos no triviales. No contiene quintas ni terceras justas convencionales, pero aproxima con altísima fidelidad los armónicos del límite 11 (intervalos neutros). Nótese que $\kappa_3 = 4$ ($436.36\,\cent$) coincide casi exactamente con la tercera septimal mayor $9/7$ ($435.08\,\cent$, error de $1.28\,\cent$) y con el cuarto de tono neutral undecimal fundamental.
+Para los dos sistemas analizados:
 
-#### B. Generación y Despliegue de la Cadena Tonal
+* **En $N = 9$:**
+  $$T_9 = \{0, 3, 3 + 4, 3 + 4 + (-1)\} \pmod 9 = \{0, 3, 7, 6\}$$
+  Reordenado canónicamente: $T_9 = \{0, 3, 6, 7\}$. 
+  *Constitución:* Superposición de dos intervalos de $400$ cents ($0 \to 3 \to 6$) rematada por un grado de paso unitario de $133.33$ cents ($6 \to 7$).
 
-Al ser $11$ un número primo, $\gcd(P_m, 11) = 1$ para todo $P_m \in \{1, \dots, 10\}$. Con $P_m = 4$, la secuencia cíclica $\mathcal{O}_{11}(4)$ se despliega según:
+* **En $N = 11$:**
+  $$T_{11} = \{0, 3, 3 + 4, 3 + 4 + (-2)\} \pmod{11} = \{0, 3, 7, 5\}$$
+  Reordenado canónicamente: $T_{11} = \{0, 3, 5, 7\}$. 
+  *Constitución:* Una tercera neutra ($0 \to 3$), un tono neutro ($3 \to 5$) y otro tono neutro ($5 \to 7$), configurando una estructura perfectamente equilibrada sobre la cuarta undecimal superpuesta.
 
-$$0 \to 4 \to 8 \to 1 \to 5 \to 9 \to 2 \to 6 \to 10 \to 3 \to 7 \to (0)$$
+### 2.4.2 Conducción de Voces Parsimoniosa (Teoría Neo-Riemanniana Microtonal)
 
-Nótese la trayectoria: el atractor $A_{11} = 3$ aparece tardíamente en la posición $m=9$, generando una tensión estructural extendida dentro de la cadena.
+En el retículo modular $\mathbb{Z}_N$, definimos una transformación parsimoniosa de voces $\mathcal{P}_{x, y}$ como la traslación de una estructura interválica hacia otra minimizando la métrica de desplazamiento $L_1$:
 
-```
-Cadena de paso iterativa (módulo 11):
-[0] ─(+4)─> [4] ─(+4)─> [8] ─(+4)─> [1] ─(+4)─> [5] ─(+4)─> [9]
-                                                               │ (+4)
-[0] <─(+4)─ [7] <─(+4)─ [3] <─(+4)─ [10] <─(+4)─ [6] <─(+4)─ [2]
-```
+$$d_{L_1}(A, B) = \sum_{k=1}^m |b_k - a_k|$$
 
-Ordenamiento escalar final:
-$$\mathcal{S}_{11} = \{0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10\}$$
+donde cada voz individual satisface la condición de suavidad microtonal:
 
-La regularidad de la diferencia escalar de paso uniforme ($\approx 109.09\,\cent$) en conjunción con los saltos neutros de $436.36\,\cent$ permite diseñar estructuras armónicas no centradas en tríadas consonantes, sino en agregados de neutralidad tensorial constante.
-
----
-
-## 2.4. El Acorde Transformante $T_N$: Conducción de Voces y Dinámicas Modulatorias
-
-El **Acorde Transformante** $T_N$ se formaliza como el conjunto de clases de alturas formado a partir del contenido de la Cajita Central:
-
-$$T_N = \{ \kappa_1, \kappa_2, \kappa_3, \kappa_4 \} \subset \mathbb{Z}_N$$
-
-Para los dos sistemas bajo estudio, definimos los conjuntos canónicos primarios:
-* **$T_9$**: $\{3, 8, 4, 0\} \equiv \{0, 3, 4, 8\}$
-* **$T_{11}$**: $\{3, 9, 4, 10\} \equiv \{3, 4, 9, 10\}$
-
-### 2.4.1. Análisis Morfológico del Acorde Transformante
-
-1. **Topología de $T_9 = \{0, 3, 4, 8\}$:**
-   * Contiene una tercera menor pura/sub-cuarta ($3-0 = 3$), una tercera mayor diatónica pura ($4-0 = 4$), y un bicordio aumentado complementario ($8-4 = 4$, $8-0 = 8$).
-   * Este acorde sintetiza simultáneamente la sonoridad menor, mayor y aumentada:
-     $$\{0, 3\} \text{ (tercera menor en 9-ET: } 400\,\cent\text{)}, \quad \{0, 4\} \text{ (cuarta neutra: } 533.3\,\cent\text{)}$$
-   * Actúa como un macro-operador de split modal.
-
-2. **Topología de $T_{11} = \{3, 4, 9, 10\}$:**
-   * Estructura simétrica de pares cromáticos dobles separados por un trítono aproximado:
-     $$\{3, 4\} \quad \text{y} \quad \{9, 10\}$$
-   * Distancia entre centros de pares: $9 - 3 = 6$ pasos ($654.54\,\cent$), un tritono neutral.
-   * La estructura de intervalos internos es $[1, 5, 1, 4]$. Es un conjunto altamente concentrado y disonante, concebido expresamente para la conducción de voces hiper-cromática.
-
-### 2.4.2. Métrica de Conducción de Voces de Desplazamiento Mínimo
-
-La conducción de voces parsimoniosa entre $T_N$ y una transposición o inversión $T_N' = f(T_N)$ se rige por la minimización de la norma de Manhattan (distancia $L_1$) o norma euclídea sobre el toro $N$-dimensional $\mathbb{T}^k$.
-
-Sean dos acordes transformantes $X = (x_1, \dots, x_k)$ e $Y = (y_1, \dots, y_k)$, la distancia de desplazamiento microtonal $\mathcal{D}(X, Y)$ viene dada por:
-
-$$\mathcal{D}(X, Y) = \min_{\sigma \in S_k} \sum_{i=1}^k d_N(x_i, y_{\sigma(i)})$$
-
-Donde $d_N(a, b) = \min(|a - b|, N - |a - b|)$ define la distancia modular geodésica en el círculo $\mathbb{Z}_N$.
-
-#### Demostración Práctica de Modulación en 9-ET:
-
-Consideremos la traslación de $T_9$ por un paso escalar microtonal: $T_9^{(+1)} = T_9 + 1 = \{1, 4, 5, 9\} \equiv \{1, 4, 5, 0\}$.
+$$\Delta v_k = (b_k - a_k) \in \{-1, 0, 1\}$$
 
 ```
-Transición Parsimoniosa T₉ ──> T₉^(+1):
-  Voz 1:  0  ──────>  0    (Retención / Paso nulo = 0)
-  Voz 2:  4  ──────>  4    (Retención / Paso nulo = 0)
-  Voz 3:  3  ──────>  1    (Desplazamiento geodésico = 2 pasos = 266.7¢)
-  Voz 4:  8  ──────>  5    (Desplazamiento geodésico = 3 pasos = 400.0¢)
+Desplazamiento Parsimonioso de T_9 hacia su Inversión Rotacional I(T_9):
+
+      T_9                  I(T_9)             Vector de Conducción
+Voz 4: [7] ----------------> [6]                 Δv_4 = -1
+Voz 3: [6] ----------------> [7]                 Δv_3 = +1   (Cruce de voz)
+Voz 2: [3] ----------------> [4]                 Δv_2 = +1
+Voz 1: [0] ----------------> [0]                 Δv_1 =  0
+                                             -----------------
+                                             Distancia Total L_1 = 3 pasos
 ```
 
-La retención simultánea de las clases $\{0, 4\}$ (intersección $T_9 \cap T_9^{(+1)} = \{0, 4\}$) garantiza un anclaje auditivo de dos notas fijas mientras las dos voces restantes modulan por intervalos de la Cajita Central hacia un nuevo centro de tonalidad espectral.
+El Acorde Transformante $T_N$ posee propiedades singulares de simetría interna: actúa como un **conector birrefringente**. Debido a la divergencia nula o cuasi-nula inducida por el factor $A_N = 3$, $T_N$ puede resolver mediante una perturbación parsimoniosa unívoca de $\pm 1$ paso hacia diferentes regiones armónicas (órbitas o *pitch-class sets* disjuntos).
 
-#### Demostración Práctica de Modulación en 11-ET:
+### 2.4.3 Modulaciones Microtonales y Dinámica de Órbitas
 
-Evaluamos la involución reflexiva de $T_{11}$: $I(T_{11}) = -T_{11} \pmod{11}$.
+Sea $\mathcal{O}_k$ una órbita generada por subgrupos en $\mathbb{Z}_N$:
+* En $\mathbb{Z}_9$, existe el subgrupo canónico $\mathbb{H} = \{0, 3, 6\}$. El acorde $T_9 = \{0, 3, 6, 7\}$ contiene a $\mathbb{H}$ íntegramente más el polo extensor $\{7\}$. 
+* La aplicación de una traslación microtonal elemental $\tau_1(x) = x + 1 \pmod 9$ sobre el componente de escape ($7 \to 8 \to 0$) permite transferir la masa armónica de la escala base a una escala transmutada:
 
-$$-T_{11} = \{-3, -4, -9, -10\} \equiv \{8, 7, 2, 1\} = \{1, 2, 7, 8\}$$
+$$\{0, 3, 6, 7\} \xrightarrow{\text{mutación}} \{0, 3, 6, 8\} \xrightarrow{\text{resolución}} \{1, 4, 7, 0\}$$
 
-Emparejamiento parsimonioso entre $T_{11} = \{3, 4, 9, 10\}$ y su inversión $I(T_{11}) = \{1, 2, 7, 8\}$:
-* $3 \to 2$ (Desplazamiento: $-1$ paso $\approx -109.09\,\cent$)
-* $4 \to 7$ (Desplazamiento: $+3$ pasos $\approx +327.27\,\cent$, atractor $A_{11}$)
-* $9 \to 8$ (Desplazamiento: $-1$ paso $\approx -109.09\,\cent$)
-* $10 \to 1$ (Desplazamiento: $+2$ pasos $\approx +218.18\,\cent$)
+Esto produce un **desplazamiento de fase escalar** sin colapso funcional: la tonalidad modula un tercio de octava ($133.33$ cents) por debajo del umbral de percepción cromática convencional.
 
-El esfuerzo contrapuntístico total (costo de transporte métrico) es:
+* En $\mathbb{Z}_{11}$, al ser 11 un número primo, $\mathbb{Z}_{11}$ no admite subgrupos propios no triviales: cada elemento es generador cíclico completo. Esto transforma a $T_{11} = \{0, 3, 5, 7\}$ en un **atractor de flujo libre**:
 
-$$\mathcal{D}(T_{11}, I(T_{11})) = 1 + 3 + 1 + 2 = 7 \text{ pasos de retículo}$$
+```
+      Matriz de Adyacencia Modulatoria para T_11 en Z_11:
+      
+                 T_11 = {0, 3, 5, 7}
+                    /     |     \
+          (-1 en V1)/     |      \(+1 en V4)
+                   /      |       \
+     {10, 3, 5, 7}   {0, 3, 5, 8}   {0, 3, 5, 8}
+          |               |               |
+          v               v               v
+     Órbita Región A  Eje Isótropo   Órbita Región B
+       (Centro 10)     (Centro 0)      (Centro 8)
+```
 
-Esta economía en la conducción de voces formaliza modulaciones directas entre regiones microtonales antípodas sin recurrir a cadencias diatónicas o progresiones de quintas, explotando la simetría intrínseca del Acorde Transformante como pivote vectorial de la textura compositiva. Con ello se establece la interacción dinámica fundamental entre afinación abstracta, orden escalar y modulación multidireccional que define formalmente los sistemas $N$-ET avanzados.
+Mediante una alteración de un único grado microtonal ($\Delta v = \pm 109.09$ cents), $T_{11}$ transiciona sin rupturas de enlace textural entre las 11 fases posibles del espacio interválico. 
+
+La Cajita Central demuestra de este modo su condición estructural: no conforma una mera abstracción posicional, sino el mapa topológico que codifica y gobierna la conducción armónica, la coherencia escalar y la navegación polifónica en los universos de afinación $N$-ET.
